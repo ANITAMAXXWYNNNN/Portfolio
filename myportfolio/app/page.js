@@ -1,4 +1,21 @@
+function FolderIcon({ className = "w-9 h-9" }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <path
+        fill="currentColor"
+        opacity="0.6"
+        d="M2 6a2 2 0 0 1 2-2h4.2a2 2 0 0 1 1.4.6L11 6h9a2 2 0 0 1 2 2v2H2z"
+      />
+      <path
+        fill="currentColor"
+        d="M2 10h20v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"
+      />
+    </svg>
+  );
+}
+
 export default function Home() {
+  const vercelUrl = ""; // e.g. "https://my-portfolio.vercel.app"
   const languages = [
     { name: "JavaScript", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg", delay: "0s", extra: "" },
     { name: "Java", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg", delay: "0.5s", extra: "" },
@@ -14,7 +31,7 @@ export default function Home() {
       <style>{`
         @keyframes float {
           0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-15px); }
+          50% { transform: translateY(-10px); }
         }
         .float {
           animation: float 3s ease-in-out infinite;
@@ -23,7 +40,7 @@ export default function Home() {
 
       <section
         id="home"
-        className="min-h-screen scroll-mt-16 px-36 py-24 flex flex-col items-center justify-center text-center border-b-2 border-gray-400"
+        className="min-h-screen scroll-mt-16 px-36 py-24 flex flex-col items-center justify-center text-center"
       >
         <p className="text-2xl text-yellow-300">
           PS C:\Users\Simon&gt; <span className="text-cyan-300">Get-Content</span>{" "}
@@ -32,19 +49,24 @@ export default function Home() {
         <h1 className="mt-8 text-7xl font-bold">Hi, I’m Simon</h1>
         <p className="mt-8 text-xl text-green-400"># Welcome to my portfolio</p>
         <p className="mt-12 text-2xl text-yellow-300">
-          PS C:\Users\Simon&gt; <span className="animate-pulse text-white">█</span>
+          PS C:\Users\Simon&gt; <span className="text-cyan-300">cd</span>{" "}
+          <span className="text-white">my-portfolio</span>{" "}
+          <span className="animate-pulse text-white">█</span>
         </p>
       </section>
 
       <section
         id="about"
-        className="relative min-h-screen scroll-mt-16 px-36 py-16 border-b-2 border-gray-400"
+        className="relative min-h-screen scroll-mt-16 px-36 py-16"
       >
         <p className="text-yellow-300">
           PS C:\Users\Simon&gt; <span className="text-cyan-300">Get-Content</span>{" "}
           <span className="text-white">about.txt</span>
         </p>
-        <h2 className="mt-6 text-3xl font-bold">About Me</h2>
+        <h2 className="mt-6 flex items-center gap-3 text-3xl font-bold">
+          <FolderIcon className="w-9 h-9 text-red-400" />
+          About Me
+        </h2>
         <div className="mt-4 text-gray-200">
           <div className="flex">
             <span className="w-32 text-green-400">Name</span>
@@ -73,49 +95,113 @@ export default function Home() {
           graduate and find a job that I enjoy and that suits me.
         </p>
 
-        <div className="hidden xl:flex absolute right-32 top-1/2 -translate-y-1/2 w-[28rem] flex-wrap justify-center gap-8">
-          {languages.map((language) => (
+        <div className="mt-14">
+          <p className="text-yellow-300">
+            PS C:\Users\Simon&gt;{" "}
+            <span className="text-cyan-300">Get-ChildItem</span>{" "}
+            <span className="text-white">languages</span>
+          </p>
+          <h3 className="mt-4 flex items-center gap-3 text-2xl font-bold">
+            <FolderIcon className="w-8 h-8 text-yellow-300" />
+            Languages
+          </h3>
+          <div className="mt-6 flex max-w-2xl flex-wrap gap-4">
+            {languages.map((language) => (
+              <div
+                key={language.name}
+                className="float w-20 h-20 p-4 rounded-2xl bg-white/10"
+                style={{ animationDelay: language.delay }}
+              >
+                <img
+                  src={language.logo}
+                  alt={language.name}
+                  className={"w-full h-full " + language.extra}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="hidden xl:block absolute right-32 top-12">
+          <img
+            src="/profile.jpg"
+            alt="Simon"
+            className="w-[26rem] h-[26rem] object-cover"
+            style={{
+              WebkitMaskImage:
+                "radial-gradient(circle at center, black 45%, transparent 72%)",
+              maskImage:
+                "radial-gradient(circle at center, black 45%, transparent 72%)",
+            }}
+          />
+        </div>
+      </section>
+
+      <section id="projects" className="scroll-mt-20 px-36 py-24 min-h-screen">
+        <p className="mb-4">
+          <span className="text-yellow-300">PS C:\Users\Simon&gt; </span>
+          <span className="text-cyan-300">Get-ChildItem </span>
+          <span className="text-white">projects</span>
+        </p>
+
+        <h2 className="flex items-center gap-3 text-3xl font-bold text-white mb-6">
+          <FolderIcon className="w-9 h-9 text-blue-400" />
+          Projects
+        </h2>
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[1, 2, 3].map((num) => (
             <div
-              key={language.name}
-              className="float w-32 h-32 p-5 rounded-3xl bg-white/10"
-              style={{ animationDelay: language.delay }}
+              key={num}
+              className="border border-white/40 bg-white/5 p-5 rounded-md hover:border-green-400 transition-colors"
             >
-              <img
-                src={language.logo}
-                alt={language.name}
-                className={"w-full h-full " + language.extra}
-              />
+              <h3 className="text-green-400 text-lg mb-2">Project {num}</h3>
+              <p className="text-white/80">- coming soon</p>
             </div>
           ))}
         </div>
       </section>
 
       <section
-        id="projects"
-        className="min-h-screen scroll-mt-16 px-36 py-16 border-b-2 border-gray-400"
+        id="contact"
+        className="relative min-h-screen scroll-mt-16 px-36 py-16"
       >
-        <p className="text-yellow-300">
-          PS C:\Users\Simon&gt; <span className="text-cyan-300">Get-ChildItem</span>{" "}
-          <span className="text-white">projects</span>
-        </p>
-        <h2 className="mt-6 text-3xl font-bold">Projects</h2>
-        <div className="mt-4 text-gray-200">
+        <div className="hidden xl:block absolute right-32 top-24 text-lg leading-relaxed">
           <p>
-            <span className="text-green-400">Project 1</span> - coming soon
+            <span className="text-fuchsia-300">▲ Next.js 16.4.6</span>{" "}
+            <span className="text-gray-300">(Turbopack)</span>
+          </p>
+          <div className="flex text-white">
+            <span className="w-32">- Local:</span>
+            {vercelUrl && (
+              <a
+                href={vercelUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-yellow-300 hover:underline"
+              >
+                {vercelUrl}
+              </a>
+            )}
+          </div>
+          <p>
+            <span className="text-green-400">✓</span>{" "}
+            <span className="text-white">Ready in 2.0s</span>
           </p>
           <p>
-            <span className="text-green-400">Project 2</span> - coming soon
+            <span className="text-green-400">✓</span>{" "}
+            <span className="text-white">Running next.config.mjs took 89ms</span>
           </p>
         </div>
-        <p className="mt-6 text-green-400"># My projects will show up here</p>
-      </section>
 
-      <section id="contact" className="min-h-screen scroll-mt-16 px-36 py-16">
         <p className="text-yellow-300">
           PS C:\Users\Simon&gt; <span className="text-cyan-300">Get-Content</span>{" "}
           <span className="text-white">contact.txt</span>
         </p>
-        <h2 className="mt-6 text-3xl font-bold">Contact</h2>
+        <h2 className="mt-6 flex items-center gap-3 text-3xl font-bold">
+          <FolderIcon className="w-9 h-9 text-green-400" />
+          Contact
+        </h2>
         <div className="mt-4 text-gray-200">
           <div className="flex">
             <span className="w-32 text-green-400">Email</span>
@@ -144,9 +230,24 @@ export default function Home() {
           </div>
         </div>
         <p className="mt-10 text-yellow-300">
-          PS C:\Users\Simon&gt; <span className="animate-pulse text-white">█</span>
+          PS C:\Users\Simon&gt; <span className="text-cyan-300">cd</span>{" "}
+          <span className="text-white">..</span>{" "}
+          <span className="animate-pulse text-white">█</span>
         </p>
       </section>
+
+      <footer className="px-36 pb-10 pt-6 text-lg">
+        <p>
+          <span className="text-green-400">✓</span>{" "}
+          <span className="text-white">Compiled in 36ms</span>
+        </p>
+        <p className="text-gray-300">
+          GET / <span className="text-cyan-300">200</span> in 72ms{" "}
+          <span className="text-gray-400">
+            (next.js: 4ms, application-code: 68ms)
+          </span>
+        </p>
+      </footer>
     </main>
   );
 }
