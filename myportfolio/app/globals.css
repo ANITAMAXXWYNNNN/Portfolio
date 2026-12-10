@@ -8,8 +8,6 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: Arial, Helvetica, sans-serif;
-  --font-mono: Consolas, "Lucida Console", monospace;
   --animate-float: float 3s ease-in-out infinite;
 
   @keyframes float {

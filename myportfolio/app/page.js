@@ -15,7 +15,7 @@ function FolderIcon({ className = "w-9 h-9" }) {
 }
 
 export default function Home() {
-  const vercelUrl = ""; // e.g. "https://my-portfolio.vercel.app"
+  const vercelUrl = "";
   const languages = [
     { name: "JavaScript", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg", delay: "[animation-delay:0s]", extra: "" },
     { name: "Java", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg", delay: "[animation-delay:0.5s]", extra: "" },
@@ -27,7 +27,7 @@ export default function Home() {
   ];
 
   return (
-    <main className="bg-[#012456] text-white font-mono">
+    <main className="bg-[#012456] text-white font-sans">
       <section
         id="home"
         className="min-h-screen scroll-mt-16 px-36 py-24 flex flex-col items-center justify-center text-center"
