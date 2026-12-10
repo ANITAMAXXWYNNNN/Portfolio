@@ -17,27 +17,17 @@ function FolderIcon({ className = "w-9 h-9" }) {
 export default function Home() {
   const vercelUrl = ""; // e.g. "https://my-portfolio.vercel.app"
   const languages = [
-    { name: "JavaScript", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg", delay: "0s", extra: "" },
-    { name: "Java", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg", delay: "0.5s", extra: "" },
-    { name: "CSS", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg", delay: "1s", extra: "" },
-    { name: "HTML", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg", delay: "1.5s", extra: "" },
-    { name: "React", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg", delay: "2s", extra: "" },
-    { name: "Next.js", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg", delay: "2.5s", extra: "invert" },
-    { name: "Node.js", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg", delay: "3s", extra: "" },
+    { name: "JavaScript", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg", delay: "[animation-delay:0s]", extra: "" },
+    { name: "Java", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg", delay: "[animation-delay:0.5s]", extra: "" },
+    { name: "CSS", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg", delay: "[animation-delay:1s]", extra: "" },
+    { name: "HTML", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg", delay: "[animation-delay:1.5s]", extra: "" },
+    { name: "React", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg", delay: "[animation-delay:2s]", extra: "" },
+    { name: "Next.js", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg", delay: "[animation-delay:2.5s]", extra: "invert" },
+    { name: "Node.js", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg", delay: "[animation-delay:3s]", extra: "" },
   ];
 
   return (
     <main className="bg-[#012456] text-white font-mono">
-      <style>{`
-        @keyframes float {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-10px); }
-        }
-        .float {
-          animation: float 3s ease-in-out infinite;
-        }
-      `}</style>
-
       <section
         id="home"
         className="min-h-screen scroll-mt-16 px-36 py-24 flex flex-col items-center justify-center text-center"
@@ -109,8 +99,7 @@ export default function Home() {
             {languages.map((language) => (
               <div
                 key={language.name}
-                className="float w-20 h-20 p-4 rounded-2xl bg-white/10"
-                style={{ animationDelay: language.delay }}
+                className={"animate-float w-20 h-20 p-4 rounded-2xl bg-white/10 " + language.delay}
               >
                 <img
                   src={language.logo}
@@ -126,13 +115,7 @@ export default function Home() {
           <img
             src="/profile.jpg"
             alt="Simon"
-            className="w-[26rem] h-[26rem] object-cover"
-            style={{
-              WebkitMaskImage:
-                "radial-gradient(circle at center, black 45%, transparent 72%)",
-              maskImage:
-                "radial-gradient(circle at center, black 45%, transparent 72%)",
-            }}
+            className="w-[26rem] h-[26rem] object-cover [-webkit-mask-image:radial-gradient(circle_at_center,black_45%,transparent_72%)] [mask-image:radial-gradient(circle_at_center,black_45%,transparent_72%)]"
           />
         </div>
       </section>
