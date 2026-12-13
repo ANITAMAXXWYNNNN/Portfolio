@@ -1,19 +1,3 @@
-function FolderIcon({ className = "w-9 h-9" }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-      <path
-        fill="currentColor"
-        opacity="0.6"
-        d="M2 6a2 2 0 0 1 2-2h4.2a2 2 0 0 1 1.4.6L11 6h9a2 2 0 0 1 2 2v2H2z"
-      />
-      <path
-        fill="currentColor"
-        d="M2 10h20v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"
-      />
-    </svg>
-  );
-}
-
 export default function Home() {
   const vercelUrl = "";
   const languages = [
@@ -53,10 +37,7 @@ export default function Home() {
           PS C:\Users\Simon&gt; <span className="text-cyan-300">Get-Content</span>{" "}
           <span className="text-white">about.txt</span>
         </p>
-        <h2 className="mt-6 flex items-center gap-3 text-3xl font-bold">
-          <FolderIcon className="w-9 h-9 text-red-400" />
-          About Me
-        </h2>
+        <h2 className="mt-6 text-3xl font-bold">About Me</h2>
         <div className="mt-4 text-gray-200">
           <div className="flex">
             <span className="w-32 text-green-400">Name</span>
@@ -91,10 +72,7 @@ export default function Home() {
             <span className="text-cyan-300">Get-ChildItem</span>{" "}
             <span className="text-white">languages</span>
           </p>
-          <h3 className="mt-4 flex items-center gap-3 text-2xl font-bold">
-            <FolderIcon className="w-8 h-8 text-yellow-300" />
-            Languages
-          </h3>
+          <h3 className="mt-4 text-2xl font-bold">Languages</h3>
           <div className="mt-6 flex max-w-2xl flex-wrap gap-4">
             {languages.map((language) => (
               <div
@@ -127,10 +105,7 @@ export default function Home() {
           <span className="text-white">projects</span>
         </p>
 
-        <h2 className="flex items-center gap-3 text-3xl font-bold text-white mb-6">
-          <FolderIcon className="w-9 h-9 text-blue-400" />
-          Projects
-        </h2>
+        <h2 className="text-3xl font-bold text-white mb-6">Projects</h2>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[1, 2, 3].map((num) => (
@@ -181,10 +156,7 @@ export default function Home() {
           PS C:\Users\Simon&gt; <span className="text-cyan-300">Get-Content</span>{" "}
           <span className="text-white">contact.txt</span>
         </p>
-        <h2 className="mt-6 flex items-center gap-3 text-3xl font-bold">
-          <FolderIcon className="w-9 h-9 text-green-400" />
-          Contact
-        </h2>
+        <h2 className="mt-6 text-3xl font-bold">Contact</h2>
         <div className="mt-4 text-gray-200">
           <div className="flex">
             <span className="w-32 text-green-400">Email</span>
@@ -205,6 +177,7 @@ export default function Home() {
               <a
                 href="https://github.com/ANITAMAXXWYNNNN"
                 target="_blank"
+                rel="noreferrer"
                 className="hover:text-yellow-300 hover:underline"
               >
                 github.com/ANITAMAXXWYNNNN
